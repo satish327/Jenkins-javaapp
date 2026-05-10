@@ -2,10 +2,7 @@ pipeline {
 
     agent any
 
-    tools {
-        maven 'Maven'
-        jdk 'JDK17'
-    }
+    
 
     environment {
 
@@ -26,6 +23,7 @@ pipeline {
 
         stage('Build Application') {
             steps {
+                sh 'chmod +x mvnw'
 
                 sh './mvnw clean package'
             }
